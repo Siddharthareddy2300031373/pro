@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    container_name: mental-backend
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: ./text-insight-hub
+    container_name: mental-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend

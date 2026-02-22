@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 25% 7%;
+    --foreground: 210 30% 92%;
+
+    --card: 220 22% 11%;
+    --card-foreground: 210 30% 92%;
+
+    --popover: 220 22% 11%;
+    --popover-foreground: 210 30% 92%;
+
+    --primary: 174 58% 45%;
+    --primary-foreground: 220 25% 7%;
+
+    --secondary: 260 40% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 20% 15%;
+    --muted-foreground: 215 15% 50%;
+
+    --accent: 174 58% 45%;
+    --accent-foreground: 220 25% 7%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 16%;
+    --input: 220 20% 13%;
+    --ring: 174 58% 45%;
+
+    --radius: 0.75rem;
+
+    /* Mental health specific tokens */
+    --warning: 38 85% 52%;
+    --warning-foreground: 0 0% 0%;
+    --success: 155 55% 42%;
+    --success-foreground: 0 0% 100%;
+    --info: 210 70% 55%;
+    --info-foreground: 0 0% 100%;
+    --critical: 350 70% 55%;
+    --critical-foreground: 0 0% 100%;
+
+    /* Signal category colors */
+    --signal-depression: 230 55% 58%;
+    --signal-anxiety: 38 85% 52%;
+    --signal-self-harm: 350 70% 55%;
+    --signal-bullying: 15 75% 55%;
+    --signal-isolation: 260 40% 55%;
+    --signal-positive: 155 55% 42%;
+
+    /* Glow effects */
+    --glow-primary: 0 0 40px hsl(174 58% 45% / 0.2);
+    --glow-warning: 0 0 40px hsl(38 85% 52% / 0.2);
+    --glow-danger: 0 0 40px hsl(350 70% 55% / 0.2);
+    --glow-safe: 0 0 40px hsl(155 55% 42% / 0.2);
+
+    --sidebar-background: 220 22% 9%;
+    --sidebar-foreground: 210 30% 92%;
+    --sidebar-primary: 174 58% 45%;
+    --sidebar-primary-foreground: 220 25% 7%;
+    --sidebar-accent: 220 20% 15%;
+    --sidebar-accent-foreground: 210 30% 92%;
+    --sidebar-border: 220 20% 16%;
+    --sidebar-ring: 174 58% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .glass {
+    @apply bg-card/50 backdrop-blur-xl border border-border/40;
+  }
+  .glass-strong {
+    @apply bg-card/70 backdrop-blur-2xl border border-border/50;
+  }
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(174 58% 45%), hsl(210 70% 55%));
+  }
+  .text-gradient-warm {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(38 85% 52%), hsl(350 70% 55%));
+  }
+  .text-gradient-hero {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(174 58% 55%), hsl(260 40% 60%), hsl(350 50% 65%));
+  }
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+  .glow-danger {
+    box-shadow: var(--glow-danger);
+  }
+  .glow-warning {
+    box-shadow: var(--glow-warning);
+  }
+  .glow-safe {
+    box-shadow: var(--glow-safe);
+  }
+  .bg-grid {
+    background-image: 
+      linear-gradient(hsl(174 58% 45% / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(174 58% 45% / 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .bg-radial-fade {
+    background: radial-gradient(ellipse 80% 50% at 50% -20%, hsl(174 58% 45% / 0.08), transparent);
+  }
+  .bg-gradient-card {
+    background: linear-gradient(135deg, hsl(220 22% 11%), hsl(220 22% 14%));
+  }
+}
